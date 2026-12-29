@@ -1,7 +1,8 @@
 @import url('https://cdn.jsdelivr.net/gh/AumGupta/abyss-jellyfin@main/abyss.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
-   SUZFIN APPLE — tvOS 26 / Apple TV Liquid Glass Theme
+   SUZFIN APPLE — True Apple TV+ / tvOS 26 Liquid Glass Theme
    Built on Abyss with full Jellyfin 12 (MUI) & legacy parity
    ========================================================= */
 
@@ -13,57 +14,86 @@
     /* Abyss token overrides */
     --abyss-accent: 255, 255, 255;
     --abyss-accent-channel: 255 255 255;
-    --abyss-radius: 16px;
-    --abyss-glass-tint: 24, 24, 28;
-    --abyss-glass-blur: 28px;
-    --abyss-backdrop-blur: 44px;
+    --abyss-radius: 18px;
+    --abyss-glass-tint: 34, 34, 42;
+    --abyss-glass-blur: 32px;
+    --abyss-backdrop-blur: 40px;
     --abyss-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --abyss-ease-snappy: cubic-bezier(0.32, 0.72, 0, 1);
 
-    /* Apple TV / Liquid Glass palette */
-    --atv-bg: #000000;
-    --atv-bg-elevated: rgba(20, 20, 24, 0.72);
-    --atv-glass-bg: rgba(28, 28, 34, 0.44);
-    --atv-glass-bg-strong: rgba(22, 22, 28, 0.62);
-    --atv-glass-bg-light: rgba(255, 255, 255, 0.10);
-    --atv-glass-bg-hover: rgba(255, 255, 255, 0.17);
-    --atv-glass-border: rgba(255, 255, 255, 0.20);
-    --atv-glass-border-subtle: rgba(255, 255, 255, 0.11);
+    /* True Apple TV Liquid Glass surface recipes */
+    --atv-bg: #050507;
+    --atv-glass-fill:
+        linear-gradient(
+            155deg,
+            rgba(255, 255, 255, 0.18) 0%,
+            rgba(255, 255, 255, 0.06) 46%,
+            rgba(255, 255, 255, 0.11) 100%
+        ),
+        rgba(32, 32, 40, 0.38);
+    --atv-glass-fill-strong:
+        linear-gradient(
+            155deg,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(255, 255, 255, 0.05) 48%,
+            rgba(255, 255, 255, 0.09) 100%
+        ),
+        rgba(22, 22, 28, 0.62);
+    --atv-glass-fill-subtle:
+        linear-gradient(
+            155deg,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.05) 100%
+        ),
+        rgba(28, 28, 36, 0.34);
+    --atv-glass-fill-hover:
+        linear-gradient(
+            155deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.12) 50%,
+            rgba(255, 255, 255, 0.18) 100%
+        ),
+        rgba(46, 46, 56, 0.44);
+
+    --atv-glass-border: rgba(255, 255, 255, 0.28);
+    --atv-glass-border-subtle: rgba(255, 255, 255, 0.18);
     --atv-glass-rim:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -0.5px 0 rgba(255, 255, 255, 0.06);
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.44),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.08),
+        inset 1px 0 0 rgba(255, 255, 255, 0.12),
+        inset -1px 0 0 rgba(255, 255, 255, 0.10);
     --atv-glass-rim-soft:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        inset 0 -0.5px 0 rgba(255, 255, 255, 0.04);
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.06);
+
     --atv-shadow-glass:
-        0 18px 48px rgba(0, 0, 0, 0.56),
-        0 4px 14px rgba(0, 0, 0, 0.32);
+        0 20px 56px rgba(0, 0, 0, 0.58),
+        0 4px 16px rgba(0, 0, 0, 0.36);
     --atv-shadow-pill:
-        0 10px 30px rgba(0, 0, 0, 0.42),
-        0 2px 8px rgba(0, 0, 0, 0.28);
-    --atv-shadow-card: 0 10px 26px rgba(0, 0, 0, 0.44);
-    --atv-shadow-card-hover: 0 24px 52px rgba(0, 0, 0, 0.70);
+        0 12px 34px rgba(0, 0, 0, 0.46),
+        0 2px 10px rgba(0, 0, 0, 0.30);
+    --atv-shadow-card: 0 14px 32px rgba(0, 0, 0, 0.48);
+    --atv-shadow-card-hover: 0 28px 60px rgba(0, 0, 0, 0.72);
 
-    /* Liquid Glass blur recipes */
-    --atv-blur: blur(28px) saturate(185%) brightness(1.06);
-    --atv-blur-pill: blur(34px) saturate(195%) brightness(1.08);
-    --atv-blur-subtle: blur(18px) saturate(165%) brightness(1.04);
+    /* Optical blur */
+    --atv-blur: blur(30px) saturate(195%) brightness(1.08);
+    --atv-blur-pill: blur(38px) saturate(215%) brightness(1.12);
+    --atv-blur-subtle: blur(22px) saturate(180%) brightness(1.06);
 
-    /* Typography & labels */
-    --atv-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+    /* Typography & colors */
+    --atv-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
     --atv-text-primary: rgba(255, 255, 255, 0.96);
-    --atv-text-secondary: rgba(235, 235, 245, 0.64);
-    --atv-text-tertiary: rgba(235, 235, 245, 0.42);
+    --atv-text-secondary: rgba(235, 235, 245, 0.68);
+    --atv-text-tertiary: rgba(235, 235, 245, 0.44);
     --atv-ink-dark: #0a0a0c;
 
     /* Radii & motion */
-    --atv-radius-card: 16px;
+    --atv-radius-card: 18px;
     --atv-radius-poster: 22px;
-    --atv-radius-sheet: 28px;
+    --atv-radius-sheet: 30px;
     --atv-radius-control: 14px;
     --atv-radius-pill: 999px;
     --atv-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --atv-ease-snappy: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html[data-theme="dark"] {
@@ -73,10 +103,10 @@ html[data-theme="dark"] {
     --jf-palette-secondary-main: #ffffff;
     --jf-palette-secondary-mainChannel: 255 255 255;
     --jf-palette-secondary-contrastText: var(--atv-ink-dark);
-    --jf-palette-background-default: #000000;
-    --jf-palette-background-paper: rgba(24, 24, 28, 0.82);
+    --jf-palette-background-default: #050507;
+    --jf-palette-background-paper: rgba(24, 24, 30, 0.80);
     --jf-palette-text-primary: rgba(255, 255, 255, 0.96);
-    --jf-palette-text-secondary: rgba(235, 235, 245, 0.64);
+    --jf-palette-text-secondary: rgba(235, 235, 245, 0.68);
     --jf-palette-AppBar-defaultBg: transparent;
     --jf-palette-AppBar-transparentBg: transparent;
     --jf-card-borderRadius: var(--atv-radius-card);
@@ -86,39 +116,56 @@ html[data-theme="dark"] {
 }
 
 /* =========================================================
-   2. CANVAS, BACKDROP & SCROLLBARS
+   2. CANVAS & LIVE BACKDROP (FIXED: Never block backdrop!)
    ========================================================= */
 
 html,
-body,
-.backgroundContainer,
-html[data-theme="dark"] .backgroundContainer:not(.withBackdrop) {
+body {
     background-color: var(--atv-bg) !important;
     color: var(--atv-text-primary);
-}
-
-body {
     font-family: var(--atv-font) !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
-/* Soft ambient backdrop bleed on OLED black */
+/* Subtle midnight ambient glow when no artwork backdrop is present,
+   giving Liquid Glass pills real light and depth to refract */
+.backgroundContainer:not(.withBackdrop),
+html[data-theme="dark"] .backgroundContainer:not(.withBackdrop) {
+    background:
+        radial-gradient(ellipse 80% 52% at 50% -8%, rgba(92, 110, 152, 0.30) 0%, rgba(30, 34, 52, 0.14) 44%, transparent 74%),
+        radial-gradient(ellipse 52% 42% at 88% 22%, rgba(128, 78, 96, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 46% 36% at 12% 72%, rgba(44, 72, 108, 0.14) 0%, transparent 72%),
+        #050507 !important;
+}
+
+/* CRITICAL: Keep .backgroundContainer.withBackdrop transparent so
+   movie/show artwork always shines cleanly behind Liquid Glass */
+.backgroundContainer.withBackdrop,
+html[data-theme="dark"] .backgroundContainer.withBackdrop,
+.mainAnimatedPages,
+#reactRoot {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Rich ambient backdrop on browse/home pages */
 .backdropImage {
-    -webkit-filter: blur(48px) saturate(145%) contrast(108%) brightness(26%) !important;
-    filter: blur(48px) saturate(145%) contrast(108%) brightness(26%) !important;
+    -webkit-filter: blur(42px) saturate(155%) contrast(106%) brightness(34%) !important;
+    filter: blur(42px) saturate(155%) contrast(106%) brightness(34%) !important;
     transform: scale(1.06);
+    opacity: 1 !important;
 }
 
 .hideMainDrawer .backdropImage,
 body:has(#loginPage:not(.hide)) .backdropImage {
-    -webkit-filter: saturate(112%) brightness(52%) !important;
-    filter: saturate(112%) brightness(52%) !important;
+    -webkit-filter: saturate(114%) brightness(58%) !important;
+    filter: saturate(114%) brightness(58%) !important;
     transform: none;
 }
 
-/* Keep icon font intact */
+/* Preserve Material Icons font family */
 .material-icons,
 .material-icons-round,
 .material-symbols-rounded,
@@ -126,7 +173,7 @@ body:has(#loginPage:not(.hide)) .backdropImage {
     font-family: 'Material Icons Round' !important;
 }
 
-/* Refined Apple-style minimal scrollbars */
+/* Minimal translucent scrollbars */
 :root {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.24) transparent !important;
@@ -156,23 +203,23 @@ body:has(#loginPage:not(.hide)) .backdropImage {
 }
 
 ::selection {
-    background: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.26);
     color: #ffffff;
 }
 
 ::-moz-selection {
-    background: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.26);
     color: #ffffff;
 }
 
 /* =========================================================
-   3. TYPOGRAPHY (SF Pro Hierarchy)
+   3. TYPOGRAPHY (SF Pro / Inter Hierarchy)
    ========================================================= */
 
-html[data-theme="dark"] .MuiTypography-root,
-html[data-theme="dark"] .MuiButton-root,
-html[data-theme="dark"] .MuiChip-root,
-html[data-theme="dark"] .MuiInputBase-input,
+.MuiTypography-root,
+.MuiButton-root,
+.MuiChip-root,
+.MuiInputBase-input,
 .sectionTitle,
 .pageTitle,
 .cardText,
@@ -189,15 +236,20 @@ html[data-theme="dark"] .MuiInputBase-input,
 
 .pageTitle {
     font-weight: 600 !important;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.022em;
     color: var(--atv-text-primary);
-    opacity: 0.94;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
 .sectionTitle {
+    font-size: 1.42rem !important;
     font-weight: 700 !important;
-    letter-spacing: -0.024em;
-    color: var(--atv-text-primary);
+    letter-spacing: -0.028em !important;
+    color: var(--atv-text-primary) !important;
 }
 
 .settingsContainer .MuiTypography-h2,
@@ -205,24 +257,26 @@ html[data-theme="dark"] .MuiInputBase-input,
 #quickConnectPreferencesPage .sectionTitle,
 .settingsContainer .sectionTitle {
     font-weight: 700 !important;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.03em !important;
 }
 
-/* Fix Abyss rule that made hovered section titles transparent */
+/* Fix Abyss rule that turned hovered section headers transparent */
 .sectionTitleTextButton {
     color: var(--atv-text-primary) !important;
     border-radius: var(--atv-radius-pill) !important;
+    padding: 4px 12px 4px 8px !important;
     transition: background-color 0.24s var(--atv-ease),
         color 0.24s var(--atv-ease) !important;
 }
 
 .sectionTitleTextButton:hover {
     color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.10) !important;
 }
 
 .sectionTitleTextButton > .material-icons {
-    opacity: 0.6;
+    opacity: 0.62;
+    font-size: 1.1em;
     transition: transform 0.24s var(--atv-ease), opacity 0.24s var(--atv-ease);
 }
 
@@ -235,7 +289,8 @@ html[data-theme="dark"] .MuiInputBase-input,
 .cardText-first a {
     color: var(--atv-text-primary) !important;
     font-weight: 600 !important;
-    letter-spacing: -0.012em;
+    font-size: 0.94em;
+    letter-spacing: -0.015em;
 }
 
 .cardText-secondary,
@@ -244,7 +299,7 @@ html[data-theme="dark"] .MuiInputBase-input,
 .listItemBodyText.secondary {
     color: var(--atv-text-secondary) !important;
     font-weight: 400;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.008em;
 }
 
 .startTimeText,
@@ -260,7 +315,7 @@ html[data-theme="dark"] .MuiInputBase-input,
 }
 
 /* =========================================================
-   4. LIQUID GLASS FLOATING HEADER & NAV PILLS
+   4. FLOATING LIQUID GLASS NAV BAR & BUTTONS
    ========================================================= */
 
 /* Legacy header */
@@ -274,22 +329,22 @@ html[data-theme="dark"] .MuiInputBase-input,
 .skinHeader-withBackground::before {
     background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0.56) 0%,
-        rgba(0, 0, 0, 0.22) 55%,
+        rgba(0, 0, 0, 0.48) 0%,
+        rgba(0, 0, 0, 0.16) 55%,
         rgba(0, 0, 0, 0) 100%
     ) !important;
-    height: 7.5em !important;
+    height: 7em !important;
 }
 
-/* Floating glass pill tab container (legacy) */
+/* Floating glass pill tab bar (legacy) */
 .emby-tabs {
     border-radius: var(--atv-radius-pill) !important;
 }
 
 .emby-tabs-slider {
     border-radius: var(--atv-radius-pill) !important;
-    padding: 4px !important;
-    background: var(--atv-glass-bg) !important;
+    padding: 5px !important;
+    background: var(--atv-glass-fill) !important;
     border: 1px solid var(--atv-glass-border) !important;
     box-shadow: var(--atv-glass-rim), var(--atv-shadow-pill) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
@@ -298,29 +353,28 @@ html[data-theme="dark"] .MuiInputBase-input,
 
 .emby-tab-button,
 .emby-tabs-slider .emby-tab-button {
-    padding: 0.48em 1.35em !important;
+    padding: 0.5em 1.4em !important;
     margin: 0 2px !important;
     border-radius: var(--atv-radius-pill) !important;
     border: 1.5px solid transparent !important;
-    color: rgba(255, 255, 255, 0.72) !important;
+    color: rgba(255, 255, 255, 0.78) !important;
     font-weight: 600 !important;
     font-size: 0.94em !important;
-    letter-spacing: -0.01em;
-    transition: background-color 0.28s var(--atv-ease),
-        color 0.28s var(--atv-ease),
-        box-shadow 0.28s var(--atv-ease),
-        transform 0.28s var(--atv-ease) !important;
+    letter-spacing: -0.012em;
+    transition: background-color 0.26s var(--atv-ease),
+        color 0.26s var(--atv-ease),
+        box-shadow 0.26s var(--atv-ease) !important;
 }
 
 .emby-tab-button:hover {
     color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.16) !important;
 }
 
 .emby-tab-button-active {
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
     color: var(--atv-ink-dark) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 #ffffff !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 #ffffff !important;
 }
 
 .emby-tab-button-active:hover {
@@ -328,25 +382,26 @@ html[data-theme="dark"] .MuiInputBase-input,
     color: var(--atv-ink-dark) !important;
 }
 
-/* Circular glass icon buttons in legacy header (outside player) */
+/* Circular Liquid Glass icon buttons (legacy header, outside player) */
 body:not(:has(#videoOsdPage:not(.hide))) .skinHeader:not(.osdHeader) .headerButton {
-    background: var(--atv-glass-bg) !important;
+    background: var(--atv-glass-fill-subtle) !important;
     border: 1px solid var(--atv-glass-border-subtle) !important;
-    box-shadow: var(--atv-glass-rim-soft), 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+    box-shadow: var(--atv-glass-rim-soft), 0 8px 22px rgba(0, 0, 0, 0.34) !important;
     border-radius: var(--atv-radius-pill) !important;
     color: var(--atv-text-primary) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
     backdrop-filter: var(--atv-blur-pill) !important;
     margin: 0 4px;
-    transition: background-color 0.25s var(--atv-ease),
-        border-color 0.25s var(--atv-ease),
-        transform 0.25s var(--atv-ease) !important;
+    transition: background 0.24s var(--atv-ease),
+        border-color 0.24s var(--atv-ease),
+        transform 0.24s var(--atv-ease) !important;
 }
 
 body:not(:has(#videoOsdPage:not(.hide))) .skinHeader:not(.osdHeader) .headerButton:hover {
-    background: var(--atv-glass-bg-hover) !important;
-    border-color: var(--atv-glass-border) !important;
+    background: var(--atv-glass-fill-hover) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
     color: #ffffff !important;
+    transform: scale(1.05);
 }
 
 body:not(:has(#videoOsdPage:not(.hide))) .skinHeader:not(.osdHeader) .headerUserButton {
@@ -354,146 +409,159 @@ body:not(:has(#videoOsdPage:not(.hide))) .skinHeader:not(.osdHeader) .headerUser
     overflow: hidden;
 }
 
-/* Keep legacy header title clean without heavy pill chrome */
-.pageTitle {
-    background: transparent !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    border: none !important;
-}
-
 /* Modern Jellyfin 12 (React / MUI) floating Liquid Glass header */
+header.MuiAppBar-root,
 html[data-theme="dark"] header.MuiAppBar-root {
     background: transparent !important;
     box-shadow: none !important;
     border: none !important;
 }
 
-/* Soft feather scrim behind multi-row header */
+header.MuiAppBar-root:has(> .MuiToolbar-root + .MuiToolbar-root)::after,
 html[data-theme="dark"] header.MuiAppBar-root:has(> .MuiToolbar-root + .MuiToolbar-root)::after {
-    height: 9rem !important;
+    height: 8.5rem !important;
     background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0.58) 0%,
-        rgba(0, 0, 0, 0.24) 55%,
+        rgba(0, 0, 0, 0.50) 0%,
+        rgba(0, 0, 0, 0.18) 55%,
         rgba(0, 0, 0, 0) 100%
     ) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
-    backdrop-filter: blur(22px) saturate(140%) !important;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%) !important;
-    mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%) !important;
 }
 
-/* True-centered Liquid Glass navigation capsule */
+/* True-centered luminous Liquid Glass nav capsule */
 header.MuiAppBar-root > .MuiToolbar-root > .MuiStack-root:first-of-type {
     left: 50% !important;
     transform: translateX(-50%) !important;
-    max-width: min(62vw, calc(100vw - 260px));
+    max-width: min(64vw, calc(100vw - 260px));
 }
 
+header.MuiAppBar-root .MuiStack-root:first-of-type,
 html[data-theme="dark"] header.MuiAppBar-root .MuiStack-root:first-of-type,
 html[data-theme="dark"] header.MuiAppBar-root.MuiPaper-elevation1 .MuiStack-root:first-of-type {
     border-radius: var(--atv-radius-pill) !important;
-    padding: 4px !important;
-    gap: 2px;
-    background: var(--atv-glass-bg) !important;
+    padding: 5px 6px !important;
+    gap: 3px;
+    background: var(--atv-glass-fill) !important;
     border: 1px solid var(--atv-glass-border) !important;
     box-shadow: var(--atv-glass-rim), var(--atv-shadow-pill) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
     backdrop-filter: var(--atv-blur-pill) !important;
-    transition: background-color 0.35s var(--atv-ease),
-        border-color 0.35s var(--atv-ease),
-        box-shadow 0.35s var(--atv-ease) !important;
+    transition: background 0.3s var(--atv-ease),
+        border-color 0.3s var(--atv-ease),
+        box-shadow 0.3s var(--atv-ease) !important;
 }
 
 html[data-theme="dark"] header.MuiAppBar-root.MuiPaper-elevation1 .MuiStack-root:first-of-type {
-    background: var(--atv-glass-bg-strong) !important;
-    border-color: rgba(255, 255, 255, 0.24) !important;
+    background: var(--atv-glass-fill-strong) !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
 }
 
-html[data-theme="dark"] header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButtonBase-root {
+header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiStack-root:first-of-type .MuiButtonBase-root,
+html[data-theme="dark"] header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiStack-root:first-of-type .MuiButtonBase-root {
     border-radius: var(--atv-radius-pill) !important;
+    padding: 0.52rem 1.05rem !important;
     font-weight: 600 !important;
-    letter-spacing: -0.01em;
-    color: rgba(255, 255, 255, 0.74);
-    transition: background-color 0.26s var(--atv-ease),
-        color 0.26s var(--atv-ease),
-        box-shadow 0.26s var(--atv-ease),
-        transform 0.26s var(--atv-ease) !important;
+    font-size: 0.92rem !important;
+    letter-spacing: -0.012em;
+    color: rgba(255, 255, 255, 0.80);
+    transition: background-color 0.24s var(--atv-ease),
+        color 0.24s var(--atv-ease),
+        box-shadow 0.24s var(--atv-ease) !important;
 }
 
-html[data-theme="dark"] header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButtonBase-root:hover {
+header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiStack-root:first-of-type .MuiButtonBase-root:hover,
+html[data-theme="dark"] header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiStack-root:first-of-type .MuiButtonBase-root:hover {
     color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgba(255, 255, 255, 0.16);
 }
 
+/* Selected pill (works for Movies/TV/Favorites and Home/aria-current) */
+header.MuiAppBar-root .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary,
+header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButtonBase-root[aria-current="page"],
+header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButtonBase-root.Mui-selected,
 html[data-theme="dark"] header.MuiAppBar-root .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     color: var(--atv-ink-dark) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 #ffffff !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 #ffffff !important;
 }
 
+header.MuiAppBar-root .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary img[src*="icon-transparent"],
+header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButtonBase-root[aria-current="page"] img[src*="icon-transparent"] {
+    filter: brightness(0) invert(0) !important;
+    opacity: 0.92;
+}
+
+header.MuiAppBar-root .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary:hover,
 html[data-theme="dark"] header.MuiAppBar-root .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary:hover {
     background: #ffffff !important;
     color: var(--atv-ink-dark) !important;
 }
 
-/* Header icon buttons (outside video player) */
+/* Circular Liquid Glass icon buttons (MUI header, outside player) */
+body:not(:has(#videoOsdPage:not(.hide))) header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root,
 html[data-theme="dark"] body:not(:has(#videoOsdPage:not(.hide))) header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root {
     border-radius: var(--atv-radius-pill) !important;
-    background: var(--atv-glass-bg) !important;
+    background: var(--atv-glass-fill-subtle) !important;
     border: 1px solid var(--atv-glass-border-subtle) !important;
-    box-shadow: var(--atv-glass-rim-soft), 0 6px 20px rgba(0, 0, 0, 0.30) !important;
+    box-shadow: var(--atv-glass-rim-soft), 0 8px 22px rgba(0, 0, 0, 0.32) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
     backdrop-filter: var(--atv-blur-pill) !important;
     color: var(--atv-text-primary) !important;
 }
 
+body:not(:has(#videoOsdPage:not(.hide))) header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root:hover,
 html[data-theme="dark"] body:not(:has(#videoOsdPage:not(.hide))) header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root:hover {
-    background: var(--atv-glass-bg-hover) !important;
-    border-color: var(--atv-glass-border) !important;
+    background: var(--atv-glass-fill-hover) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
     color: #ffffff !important;
 }
 
+header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root:has(.MuiAvatar-root),
 html[data-theme="dark"] header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root:has(.MuiAvatar-root) {
     border-radius: var(--atv-radius-pill) !important;
     padding: 0 !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40) !important;
 }
 
 /* Secondary filter toolbar chips & button groups (Movies/Shows/Music) */
+header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) .MuiButtonBase-root,
+header.MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiBox-root > .MuiChip-root,
 html[data-theme="dark"] header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) .MuiButtonBase-root,
 html[data-theme="dark"] header.MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiBox-root > .MuiChip-root {
-    background: var(--atv-glass-bg) !important;
+    background: var(--atv-glass-fill-subtle) !important;
     border: 1px solid var(--atv-glass-border-subtle) !important;
-    box-shadow: var(--atv-glass-rim-soft), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+    box-shadow: var(--atv-glass-rim-soft), 0 8px 20px rgba(0, 0, 0, 0.30) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
     backdrop-filter: var(--atv-blur-pill) !important;
     color: var(--atv-text-primary) !important;
     border-radius: var(--atv-radius-pill) !important;
 }
 
+header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) .MuiButtonBase-root:hover,
 html[data-theme="dark"] header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) .MuiButtonBase-root:hover {
-    background: var(--atv-glass-bg-hover) !important;
-    border-color: var(--atv-glass-border) !important;
+    background: var(--atv-glass-fill-hover) !important;
+    border-color: rgba(255, 255, 255, 0.36) !important;
 }
 
-html[data-theme="dark"] header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) .MuiButtonGroup-root {
+header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) .MuiButtonGroup-root {
     background: transparent !important;
-    gap: 4px;
+    gap: 5px;
 }
 
 /* Alpha picker vertical glass pill */
 .alphaPicker-fixed-right .MuiPaper-root {
-    background: var(--atv-glass-bg) !important;
+    background: var(--atv-glass-fill) !important;
     border: 1px solid var(--atv-glass-border-subtle) !important;
     box-shadow: var(--atv-glass-rim-soft), var(--atv-shadow-pill) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
     backdrop-filter: var(--atv-blur-pill) !important;
     border-radius: var(--atv-radius-pill) !important;
-    padding: 4px 2px !important;
+    padding: 5px 2px !important;
 }
 
 .alphaPicker-fixed-right .MuiPaper-root .MuiButtonBase-root {
@@ -505,7 +573,7 @@ html[data-theme="dark"] header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) 
 
 .alphaPicker-fixed-right .MuiPaper-root .MuiButtonBase-root:hover {
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.18);
 }
 
 @media (max-width: 900px) {
@@ -515,13 +583,14 @@ html[data-theme="dark"] header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) 
 }
 
 /* =========================================================
-   5. LIQUID GLASS DRAWERS, MENUS, DIALOGS & SHEETS
+   5. LIQUID GLASS DRAWERS, MENUS, DIALOGS & SETTINGS
    ========================================================= */
 
 html[data-theme="dark"] .MuiDrawer-paper,
+.MuiDrawer-paper,
 .mainDrawer,
 .editPageSidebar {
-    background: var(--atv-glass-bg-strong) !important;
+    background: var(--atv-glass-fill-strong) !important;
     border: 1px solid var(--atv-glass-border) !important;
     border-radius: var(--atv-radius-sheet) !important;
     box-shadow: var(--atv-glass-rim), var(--atv-shadow-glass) !important;
@@ -532,7 +601,7 @@ html[data-theme="dark"] .MuiDrawer-paper,
 html[data-theme="dark"] .MuiDrawer-paper .MuiListSubheader-root,
 .sidebarHeader {
     font-family: var(--atv-font) !important;
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
     font-weight: 600 !important;
     text-transform: uppercase;
     letter-spacing: 0.06em !important;
@@ -542,8 +611,8 @@ html[data-theme="dark"] .MuiDrawer-paper .MuiListSubheader-root,
 
 html[data-theme="dark"] .MuiDrawer-paper .MuiListItemIcon-root,
 .navMenuOptionIcon {
-    background: rgba(255, 255, 255, 0.10) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--atv-radius-pill) !important;
     padding: 9px !important;
 }
@@ -554,16 +623,14 @@ html[data-theme="dark"] .MuiListItemButton-root,
     border-radius: var(--atv-radius-control) !important;
     color: var(--atv-text-primary) !important;
     transition: background-color 0.22s var(--atv-ease),
-        color 0.22s var(--atv-ease),
-        transform 0.22s var(--atv-ease) !important;
+        color 0.22s var(--atv-ease) !important;
 }
 
-/* Soft glass hover on desktop instead of harsh white inversion */
 html[data-theme="dark"] .MuiListItemButton-root:hover,
 html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root:hover,
 .navMenuOption:hover,
 .actionSheetMenuItem:hover {
-    background: rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.16) !important;
     color: #ffffff !important;
     font-weight: 600;
 }
@@ -581,14 +648,13 @@ html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root:hover .MuiListI
     filter: brightness(0) invert(1) !important;
 }
 
-/* Crisp white active/selected nav item */
 html[data-theme="dark"] .MuiListItemButton-root.Mui-selected,
 html[data-theme="dark"] .MuiListItemButton-root.Mui-selected:hover,
 .navMenuOption-selected,
 .navMenuOption-selected:hover {
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
     color: var(--atv-ink-dark) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), inset 0 1px 0 #ffffff !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36), inset 0 1px 0 #ffffff !important;
 }
 
 html[data-theme="dark"] .MuiListItemButton-root.Mui-selected .MuiListItemText-root .MuiTypography-root,
@@ -609,9 +675,10 @@ html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root.Mui-selected .M
     filter: brightness(0) invert(0) !important;
 }
 
-/* Menus, dialogs, popovers, toasts, up-next & player stats */
 html[data-theme="dark"] .MuiMenu-paper,
 html[data-theme="dark"] .MuiDialog-paper,
+.MuiMenu-paper,
+.MuiDialog-paper,
 .dialog,
 .actionSheet,
 .toast,
@@ -619,7 +686,7 @@ html[data-theme="dark"] .MuiDialog-paper,
 .playerStats-stats,
 .iconOsd,
 .selectionCommandsPanel {
-    background: var(--atv-glass-bg-strong) !important;
+    background: var(--atv-glass-fill-strong) !important;
     border: 1px solid var(--atv-glass-border) !important;
     border-radius: 26px !important;
     box-shadow: var(--atv-glass-rim), var(--atv-shadow-glass) !important;
@@ -628,16 +695,18 @@ html[data-theme="dark"] .MuiDialog-paper,
     color: var(--atv-text-primary);
 }
 
-html[data-theme="dark"] .MuiMenu-paper {
+html[data-theme="dark"] .MuiMenu-paper,
+.MuiMenu-paper {
     padding: 6px !important;
 }
 
-html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
+html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root,
+.MuiMenu-paper .MuiButtonBase-root {
     border-radius: var(--atv-radius-control) !important;
     padding: 10px 14px !important;
 }
 
-/* Grouped inset settings cards (Apple TV Settings style) */
+/* Grouped inset settings cards */
 #userProfilePage .readOnlyContent,
 .readOnlyContent .verticalSection,
 #languagePreferencesPage .settingsContainer .verticalSection,
@@ -646,16 +715,16 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 .homeScreenSettingsContainer .verticalSection-extrabottompadding,
 .homeScreenSettingsContainer .paperList,
 .settingsContainer .MuiStack-root .MuiStack-root {
-    background: rgba(24, 24, 30, 0.56) !important;
+    background: var(--atv-glass-fill-strong) !important;
     border: 1px solid var(--atv-glass-border-subtle) !important;
     border-radius: 24px !important;
-    box-shadow: var(--atv-glass-rim-soft), 0 12px 32px rgba(0, 0, 0, 0.36) !important;
+    box-shadow: var(--atv-glass-rim-soft), 0 14px 36px rgba(0, 0, 0, 0.38) !important;
     -webkit-backdrop-filter: var(--atv-blur) !important;
     backdrop-filter: var(--atv-blur) !important;
 }
 
 .appfooter {
-    background: var(--atv-glass-bg) !important;
+    background: var(--atv-glass-fill) !important;
     border: 1px solid var(--atv-glass-border-subtle) !important;
     border-radius: 26px !important;
     box-shadow: var(--atv-glass-rim-soft), var(--atv-shadow-pill) !important;
@@ -664,15 +733,20 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 }
 
 /* =========================================================
-   6. CARDS, POSTERS & APPLE TV LIFT
+   6. HOME SHELVES, CARDS & APPLE TV LIFT
    ========================================================= */
 
 .homeSectionsContainer {
-    padding: 0 1.4vw !important;
+    padding: 0 3.2vw !important;
 }
 
-.verticalSection {
-    margin-bottom: 1.6em;
+#indexPage .verticalSection,
+.homeSectionsContainer .verticalSection {
+    margin-bottom: 2.15em !important;
+}
+
+.homeSectionsContainer .sectionTitleContainer {
+    margin-bottom: 0.35em;
 }
 
 .cardContent,
@@ -688,55 +762,58 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 
 .cardContent.cardImageContainer,
 .visualCardBox {
-    box-shadow: var(--atv-shadow-card), inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+    box-shadow: var(--atv-shadow-card), inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
 }
 
-/* Give card rows subtle breathing room so hover lift doesn't clip */
 .itemsContainer > .card > .cardBox {
-    margin: 0.45em 0.65em 0.7em 0.65em !important;
-    transition: transform 0.34s var(--atv-ease), filter 0.34s var(--atv-ease);
+    margin: 0.5em 0.7em 0.75em 0.7em !important;
+    transition: transform 0.36s var(--atv-ease), filter 0.36s var(--atv-ease);
 }
 
-/* Keep artwork vivid on hover — soft sheen instead of dark dimmer */
+/* Glossy Apple TV hover sheen (keeps artwork bright, never dark-dims) */
 .cardOverlayContainer {
     background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(0, 0, 0, 0.04) 48%,
-        rgba(0, 0, 0, 0.46) 100%
+        165deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.02) 38%,
+        rgba(0, 0, 0, 0.08) 60%,
+        rgba(0, 0, 0, 0.44) 100%
     ) !important;
-    border: 1px solid transparent !important;
+    border: 1.5px solid transparent !important;
     transition: opacity 0.28s var(--atv-ease),
         border-color 0.28s var(--atv-ease),
         box-shadow 0.28s var(--atv-ease) !important;
 }
 
 .cardOverlayContainer:hover {
-    border-color: rgba(255, 255, 255, 0.38) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+    border-color: rgba(255, 255, 255, 0.55) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 0 28px rgba(255, 255, 255, 0.10) !important;
 }
 
-/* Desktop hover lift (kept off touch & TV layouts to protect scroll) */
+/* Crisp desktop card lift (excluded on touch & TV layouts to protect scroll) */
 @media (hover: hover) and (pointer: fine) {
     body:not(.layout-tv) .card:not(.noScale):hover .cardBox {
-        transform: scale(1.045) translateY(-2px);
+        transform: scale(1.055) translateY(-3px);
     }
 
     body:not(.layout-tv) .card:not(.noScale):hover .cardContent.cardImageContainer,
     body:not(.layout-tv) .card:not(.noScale):hover .visualCardBox {
-        box-shadow: var(--atv-shadow-card-hover), inset 0 0 0 1px rgba(255, 255, 255, 0.26) !important;
+        box-shadow:
+            var(--atv-shadow-card-hover),
+            0 0 0 1.5px rgba(255, 255, 255, 0.42),
+            inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
 
     body:not(.layout-tv) #castContent .card:hover .cardBox,
     body:not(.layout-tv) #guestCastContent .card:hover .cardBox {
-        transform: scale(1.04) translateY(-2px);
+        transform: scale(1.045) translateY(-2px);
     }
 }
 
-/* Card indicators: refined Apple TV frosted pills */
+/* Frosted pill indicators */
 .countIndicator,
 .playedIndicator {
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: rgba(255, 255, 255, 0.94) !important;
     color: var(--atv-ink-dark) !important;
     border-radius: var(--atv-radius-pill) !important;
     padding: 3px 8px !important;
@@ -750,8 +827,8 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 }
 
 .mediaSourceIndicator {
-    background: rgba(16, 16, 20, 0.56) !important;
-    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    background: rgba(22, 22, 28, 0.54) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
     border-radius: var(--atv-radius-pill) !important;
     -webkit-backdrop-filter: var(--atv-blur-subtle) !important;
     backdrop-filter: var(--atv-blur-subtle) !important;
@@ -760,8 +837,8 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 
 .missingIndicator,
 .unairedIndicator {
-    background: rgba(255, 69, 58, 0.88) !important;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 69, 58, 0.90) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: var(--atv-radius-pill) !important;
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -770,16 +847,16 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 
 .cardOverlayButton-br button[title="Watched"] .MuiSvgIcon-root[data-testid="CheckIcon"] {
     border-radius: var(--atv-radius-pill) !important;
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: rgba(255, 255, 255, 0.94) !important;
     color: var(--atv-ink-dark) !important;
 }
 
 /* Home library quick buttons */
 .raised.homeLibraryButton {
-    background: var(--atv-glass-bg) !important;
+    background: var(--atv-glass-fill-subtle) !important;
     border: 1px solid var(--atv-glass-border-subtle) !important;
     border-radius: var(--atv-radius-pill) !important;
-    box-shadow: var(--atv-glass-rim-soft), 0 8px 22px rgba(0, 0, 0, 0.30) !important;
+    box-shadow: var(--atv-glass-rim-soft), 0 8px 22px rgba(0, 0, 0, 0.32) !important;
     -webkit-backdrop-filter: var(--atv-blur-subtle) !important;
     backdrop-filter: var(--atv-blur-subtle) !important;
     color: var(--atv-text-primary) !important;
@@ -787,8 +864,8 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 }
 
 .raised.homeLibraryButton:hover {
-    background: var(--atv-glass-bg-hover) !important;
-    border-color: rgba(255, 255, 255, 0.32) !important;
+    background: var(--atv-glass-fill-hover) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
     color: #ffffff !important;
 }
 
@@ -798,7 +875,7 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
     border-radius: 18px !important;
 }
 
-/* Episode & media list rows (soft glass hover, readable light text) */
+/* Episode & media list rows */
 .listItem {
     border-radius: 16px !important;
     transition: background-color 0.24s var(--atv-ease) !important;
@@ -806,11 +883,11 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 
 .listItemImage.listItemImage-large.itemAction.lazy {
     border-radius: 14px !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.40), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 .listItem:hover {
-    background: rgba(255, 255, 255, 0.10) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
     font-weight: inherit;
 }
@@ -831,17 +908,17 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
 .listItem:hover .runtime,
 .listItem:hover .starRatingContainer,
 .listItem:hover .listItem-overview {
-    color: rgba(235, 235, 245, 0.78) !important;
+    color: rgba(235, 235, 245, 0.80) !important;
 }
 
 .listItem:hover .countIndicator,
 .listItem:hover .playedIndicator {
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: rgba(255, 255, 255, 0.94) !important;
     color: var(--atv-ink-dark) !important;
 }
 
 .listItem:hover .itemProgressBar {
-    background: rgba(0, 0, 0, 0.42) !important;
+    background: rgba(0, 0, 0, 0.44) !important;
 }
 
 .listItem:hover .itemProgressBarForeground {
@@ -852,28 +929,27 @@ html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
     color: #ff453a !important;
 }
 
-.listItem:hover .playstatebutton-icon-played::before {
-    background: rgba(255, 255, 255, 0.92) !important;
-    color: var(--atv-ink-dark) !important;
-}
-
+.listItem:hover .playstatebutton-icon-played::before,
 .playstatebutton-icon-played::before {
-    background: rgba(255, 255, 255, 0.88) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
     color: var(--atv-ink-dark) !important;
     border-radius: var(--atv-radius-pill) !important;
 }
 
 /* =========================================================
-   7. ITEM DETAIL PAGE (Apple TV+ Cinematic Layout)
+   7. ITEM DETAIL PAGE (True Apple TV+ Widescreen Hero)
    ========================================================= */
 
-/* Atmospheric diffused backdrop with seamless OLED fade (no bar/ribbon) */
+/* Full-bleed razor-sharp cinematic backdrop with atmospheric fade */
 #itemDetailPage .backdropImage,
 body:has(#itemDetailPage:not(.hide)) .backdropImage {
-    -webkit-filter: blur(16px) saturate(128%) contrast(105%) brightness(38%) !important;
-    filter: blur(16px) saturate(128%) contrast(105%) brightness(38%) !important;
+    -webkit-filter: blur(0px) saturate(120%) contrast(106%) brightness(74%) !important;
+    filter: blur(0px) saturate(120%) contrast(106%) brightness(74%) !important;
+    transform: none !important;
+    object-position: center 20%;
 }
 
+/* Seamless cinema vignette fading left & bottom into obsidian (no bar/box) */
 #itemDetailPage .backdropContainer::after,
 body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
     content: '';
@@ -881,43 +957,157 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
     inset: 0;
     pointer-events: none;
     background:
-        linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.56) 38%, rgba(0, 0, 0, 0.14) 76%, rgba(0, 0, 0, 0.34) 100%),
-        linear-gradient(to right, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0) 100%);
+        linear-gradient(
+            to right,
+            rgba(5, 5, 7, 0.88) 0%,
+            rgba(5, 5, 7, 0.62) 34%,
+            rgba(5, 5, 7, 0.16) 64%,
+            rgba(5, 5, 7, 0.08) 100%
+        ),
+        linear-gradient(
+            to top,
+            rgba(5, 5, 7, 0.98) 0%,
+            rgba(5, 5, 7, 0.78) 26%,
+            rgba(5, 5, 7, 0.24) 56%,
+            rgba(5, 5, 7, 0.18) 82%,
+            rgba(5, 5, 7, 0.44) 100%
+        );
     z-index: 0;
 }
 
-#itemDetailPage .detailImageContainer .card,
-#itemDetailPage .detailImageContainer .cardImageContainer {
-    border-radius: var(--atv-radius-poster) !important;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.18) !important;
+/* Widescreen Apple TV+ layout on Desktop & TV:
+   Hide redundant vertical poster card and align hero cleanly left */
+.layout-desktop #itemDetailPage .detailImageContainer,
+.layout-tv #itemDetailPage .detailImageContainer {
+    display: none !important;
+}
+
+/* Hero top breathing room so the backdrop art leads above the logo */
+.layout-desktop #itemDetailPage .itemBackdrop,
+.layout-tv #itemDetailPage .itemBackdrop {
+    height: clamp(18vh, 26vh, 32vh) !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    padding: 0 !important;
+}
+
+/* Reset all Abyss 32.45vw / 28.45vw / 23.45vw left offsets across all aspect ratios */
+.layout-desktop #itemDetailPage .detailLogo,
+.layout-tv #itemDetailPage .detailLogo {
+    position: static !important;
+    margin: 0 0 1.2rem 5vw !important;
+    left: 0 !important;
+    right: auto !important;
+    display: block !important;
+    max-width: min(440px, 44vw) !important;
+    height: clamp(72px, 12vh, 132px) !important;
+    background-position: left bottom !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.65)) !important;
+    -webkit-filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.65)) !important;
+}
+
+.layout-desktop #itemDetailPage .detailRibbon,
+.layout-tv #itemDetailPage .detailRibbon {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 1.25rem !important;
+    height: auto !important;
+    padding: 0 5vw 1.5rem 5vw !important;
+    margin: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContent,
+.layout-tv #itemDetailPage .detailPagePrimaryContent,
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer.padded-left,
+.layout-tv #itemDetailPage .detailPageSecondaryContainer.padded-left,
+.layout-desktop #itemDetailPage .detailPageContent,
+.layout-tv #itemDetailPage .detailPageContent {
+    padding-left: 5vw !important;
+    padding-right: 5vw !important;
+}
+
+/* Override Abyss ultrawide aspect-ratio padding rules */
+@media (min-aspect-ratio: 1.98/1) {
+    .layout-desktop #itemDetailPage .detailRibbon,
+    .layout-tv #itemDetailPage .detailRibbon,
+    .layout-desktop #itemDetailPage .detailPagePrimaryContent,
+    .layout-tv #itemDetailPage .detailPagePrimaryContent,
+    .layout-desktop #itemDetailPage .detailPageSecondaryContainer.padded-left,
+    .layout-tv #itemDetailPage .detailPageSecondaryContainer.padded-left,
+    .layout-desktop #itemDetailPage .detailPageContent,
+    .layout-tv #itemDetailPage .detailPageContent {
+        padding-left: 5vw !important;
+        padding-right: 5vw !important;
+    }
+}
+
+@media (min-aspect-ratio: 2.7/1) {
+    .layout-desktop #itemDetailPage .detailRibbon,
+    .layout-tv #itemDetailPage .detailRibbon,
+    .layout-desktop #itemDetailPage .detailPagePrimaryContent,
+    .layout-tv #itemDetailPage .detailPagePrimaryContent,
+    .layout-desktop #itemDetailPage .detailPageSecondaryContainer.padded-left,
+    .layout-tv #itemDetailPage .detailPageSecondaryContainer.padded-left,
+    .layout-desktop #itemDetailPage .detailPageContent,
+    .layout-tv #itemDetailPage .detailPageContent {
+        padding-left: 5vw !important;
+        padding-right: 5vw !important;
+    }
+}
+
+/* Hide duplicate text title when movie/show logo is present */
+.layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .nameContainer h1.itemName:not(.originalTitle),
+.layout-tv #itemDetailPage:has(.detailLogo:not(.hide)) .nameContainer h1.itemName:not(.originalTitle),
+.layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .infoWrapper h1.itemName:not(.originalTitle),
+.layout-tv #itemDetailPage:has(.detailLogo:not(.hide)) .infoWrapper h1.itemName:not(.originalTitle) {
+    display: none !important;
+}
+
+.layout-desktop #itemDetailPage .infoWrapper,
+.layout-tv #itemDetailPage .infoWrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: 660px !important;
+    text-align: left !important;
 }
 
 #itemDetailPage .itemName {
-    font-weight: 700 !important;
-    letter-spacing: -0.032em;
+    font-weight: 800 !important;
+    font-size: clamp(2rem, 3.6vw, 3.4rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.036em !important;
     color: #ffffff;
-    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.48);
+    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.52);
+    margin: 0 0 0.35rem 0 !important;
 }
 
-#itemDetailPage .detailLogo {
-    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.62)) !important;
-    -webkit-filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.62)) !important;
+#itemDetailPage .itemMiscInfo {
+    justify-content: flex-start !important;
+    gap: 0.65rem 0.9rem !important;
+    font-size: 0.98rem !important;
+    color: rgba(255, 255, 255, 0.86) !important;
 }
 
-#itemDetailPage .overview,
-#itemDetailPage .detailSectionContent {
-    color: rgba(245, 245, 250, 0.84);
-    line-height: 1.56;
-    letter-spacing: -0.006em;
+/* Group Play pill + Liquid Glass action buttons cleanly on the left */
+.layout-desktop #itemDetailPage .mainDetailButtons,
+.layout-tv #itemDetailPage .mainDetailButtons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    font-size: 105% !important;
 }
 
-#itemDetailPage .tagline {
-    color: rgba(255, 255, 255, 0.72);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-}
-
-/* Signature Apple TV white pill Play button */
+/* Iconic Apple TV+ solid white Play / Resume pill */
 #itemDetailPage .btnPlay,
 .layout-desktop #itemDetailPage .btnPlay,
 .layout-tv #itemDetailPage .btnPlay {
@@ -925,14 +1115,16 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
     color: var(--atv-ink-dark) !important;
     border-radius: var(--atv-radius-pill) !important;
     border: none !important;
-    padding: 0.62em 1.75em 0.62em 1.35em !important;
-    margin-right: 12px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 #ffffff !important;
+    min-width: 148px;
+    padding: 0.68em 2.1em 0.68em 1.6em !important;
+    margin: 0 4px 0 0 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44), inset 0 1px 0 #ffffff !important;
     font-weight: 700 !important;
-    letter-spacing: -0.01em;
-    transition: transform 0.25s var(--atv-ease),
-        background-color 0.25s var(--atv-ease),
-        box-shadow 0.25s var(--atv-ease) !important;
+    font-size: 1.02rem !important;
+    letter-spacing: -0.014em;
+    transition: transform 0.24s var(--atv-ease),
+        background-color 0.24s var(--atv-ease),
+        box-shadow 0.24s var(--atv-ease) !important;
 }
 
 #itemDetailPage .btnPlay .material-icons,
@@ -944,31 +1136,36 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 #itemDetailPage .btnPlay:hover {
     background: #ffffff !important;
     color: var(--atv-ink-dark) !important;
-    transform: scale(1.04) !important;
-    box-shadow: 0 14px 36px rgba(255, 255, 255, 0.20), 0 8px 24px rgba(0, 0, 0, 0.48) !important;
+    transform: scale(1.045) !important;
+    box-shadow: 0 16px 38px rgba(255, 255, 255, 0.22), 0 10px 26px rgba(0, 0, 0, 0.50) !important;
 }
 
-/* Secondary action buttons: Liquid Glass circles/pills */
+/* Secondary detail buttons: luminous Liquid Glass circles */
 #itemDetailPage .detailButton:not(.btnPlay) {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: var(--atv-glass-fill-subtle) !important;
+    border: 1px solid var(--atv-glass-border) !important;
     border-radius: var(--atv-radius-pill) !important;
-    box-shadow: var(--atv-glass-rim-soft), 0 8px 22px rgba(0, 0, 0, 0.30) !important;
-    -webkit-backdrop-filter: var(--atv-blur-subtle) !important;
-    backdrop-filter: var(--atv-blur-subtle) !important;
-    color: var(--atv-text-primary) !important;
-    padding: 9px 11px !important;
-    margin-right: 8px !important;
+    box-shadow: var(--atv-glass-rim-soft), 0 8px 24px rgba(0, 0, 0, 0.36) !important;
+    -webkit-backdrop-filter: var(--atv-blur-pill) !important;
+    backdrop-filter: var(--atv-blur-pill) !important;
+    color: #ffffff !important;
+    min-width: 46px !important;
+    width: auto !important;
+    height: 46px !important;
+    padding: 0 11px !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     transition: transform 0.24s var(--atv-ease),
-        background-color 0.24s var(--atv-ease),
+        background 0.24s var(--atv-ease),
         border-color 0.24s var(--atv-ease) !important;
 }
 
 #itemDetailPage .detailButton:not(.btnPlay):hover {
-    background: rgba(255, 255, 255, 0.22) !important;
-    border-color: rgba(255, 255, 255, 0.38) !important;
-    color: #ffffff !important;
-    transform: scale(1.06);
+    background: var(--atv-glass-fill-hover) !important;
+    border-color: rgba(255, 255, 255, 0.48) !important;
+    transform: scale(1.08);
 }
 
 #itemDetailPage .ratingbutton-icon-withrating,
@@ -976,34 +1173,160 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
     color: #ff453a !important;
 }
 
-/* Metadata & media-info badges (4K, HDR, PG-13, etc.) */
-.mediaInfoItem {
+/* Move Video / Audio / Subtitle selectors BELOW tagline & overview */
+#itemDetailPage .detailPagePrimaryContent {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#itemDetailPage .detailSection:has(> .trackSelections) {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#itemDetailPage .tagline,
+#itemDetailPage .overview,
+#itemDetailPage .overview-controls,
+#itemDetailPage .detail-lineItem,
+#itemDetailPage .detailsGroupItem {
+    max-width: 680px;
+}
+
+#itemDetailPage .tagline {
+    order: 1 !important;
+    font-size: 1.12rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em;
+    color: rgba(255, 255, 255, 0.90) !important;
+    margin: 0.4rem 0 0.55rem 0 !important;
+}
+
+#itemDetailPage .overview {
+    order: 2 !important;
+    font-size: 1.02rem !important;
+    line-height: 1.58 !important;
+    letter-spacing: -0.008em;
+    color: rgba(242, 242, 248, 0.84) !important;
+    margin: 0 0 1.25rem 0 !important;
+}
+
+#itemDetailPage .overview-controls {
+    order: 3 !important;
+}
+
+/* Slim frosted Liquid Glass pills for Video / Audio / Subtitles */
+#itemDetailPage .trackSelections {
+    order: 10 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px 14px !important;
+    max-width: 760px !important;
+    margin: 0.5rem 0 1.75rem 0 !important;
+    padding: 0 !important;
+}
+
+#itemDetailPage .trackSelections .selectContainer {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 4px 12px !important;
+    background: var(--atv-glass-fill-subtle) !important;
+    border: 1px solid var(--atv-glass-border-subtle) !important;
+    border-radius: var(--atv-radius-pill) !important;
+    box-shadow: var(--atv-glass-rim-soft) !important;
+    -webkit-backdrop-filter: var(--atv-blur-subtle) !important;
+    backdrop-filter: var(--atv-blur-subtle) !important;
+    max-width: 100% !important;
+}
+
+#itemDetailPage .trackSelections .selectLabel {
+    margin: 0 !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--atv-text-secondary) !important;
+    white-space: nowrap;
+}
+
+#itemDetailPage .trackSelections .emby-select-withcolor,
+#itemDetailPage .trackSelections .detailTrackSelect,
+#itemDetailPage .trackSelections .selectText {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 0.86rem !important;
+    font-weight: 500 !important;
+    padding: 4px 20px 4px 2px !important;
+    margin: 0 !important;
+    width: auto !important;
+}
+
+#itemDetailPage .trackSelections .selectArrowContainer {
+    right: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+}
+
+#itemDetailPage .trackSelections .selectArrow {
+    margin: 0 !important;
+    opacity: 0.7;
+}
+
+#itemDetailPage .itemTags,
+#itemDetailPage .itemExternalLinks,
+#itemDetailPage .detailsGroupItem {
+    order: 20 !important;
+    font-size: 0.9rem;
     color: var(--atv-text-secondary);
+}
+
+/* Metadata & rating badges */
+.mediaInfoItem {
+    color: rgba(255, 255, 255, 0.82);
     font-weight: 500;
 }
 
 .mediaInfoOfficialRating,
 .mediaInfoText {
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.44);
     border-radius: 6px;
     padding: 1px 7px;
-    font-size: 0.78em;
+    font-size: 0.76em;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: var(--atv-text-primary);
-    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.10);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
 }
 
-/* Track selector dropdowns on detail page */
+/* Mobile detail page keeps poster with clean rounded corners */
+.layout-mobile #itemDetailPage .detailImageContainer .card,
+.layout-mobile #itemDetailPage .detailImageContainer .cardImageContainer {
+    border-radius: var(--atv-radius-card) !important;
+    box-shadow: var(--atv-shadow-card) !important;
+}
+
+/* =========================================================
+   8. INPUTS, BUTTONS, TOGGLES & NOW PLAYING BAR
+   ========================================================= */
+
 .emby-select-withcolor,
 .emby-input,
 .emby-textarea,
 html[data-theme="dark"] .MuiFilledInput-root,
 html[data-theme="dark"] .MuiOutlinedInput-root {
-    background: rgba(255, 255, 255, 0.09) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
     border-radius: var(--atv-radius-control) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     -webkit-backdrop-filter: var(--atv-blur-subtle) !important;
     backdrop-filter: var(--atv-blur-subtle) !important;
     color: var(--atv-text-primary) !important;
@@ -1012,21 +1335,17 @@ html[data-theme="dark"] .MuiOutlinedInput-root {
 .emby-select-withcolor:focus,
 .emby-input:focus,
 .emby-textarea:focus {
-    border-color: rgba(255, 255, 255, 0.44) !important;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.50) !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14) !important;
 }
-
-/* =========================================================
-   8. BUTTONS, TOGGLES & FORM CONTROLS
-   ========================================================= */
 
 .raised,
 .fab,
 a[data-role="button"] {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: var(--atv-glass-fill-subtle) !important;
+    border: 1px solid var(--atv-glass-border-subtle) !important;
     border-radius: var(--atv-radius-pill) !important;
-    box-shadow: var(--atv-glass-rim-soft), 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+    box-shadow: var(--atv-glass-rim-soft), 0 8px 20px rgba(0, 0, 0, 0.30) !important;
     color: var(--atv-text-primary) !important;
     font-weight: 600;
 }
@@ -1034,21 +1353,21 @@ a[data-role="button"] {
 .raised:hover,
 .fab:hover,
 a[data-role="button"]:hover {
-    background: rgba(255, 255, 255, 0.24) !important;
-    border-color: rgba(255, 255, 255, 0.34) !important;
+    background: var(--atv-glass-fill-hover) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
     color: #ffffff !important;
 }
 
 .raised.button-submit,
 .button-submit,
 html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiButton-root {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     color: var(--atv-ink-dark) !important;
     border: none !important;
     border-radius: var(--atv-radius-pill) !important;
     font-weight: 700 !important;
-    letter-spacing: -0.01em;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 #ffffff !important;
+    letter-spacing: -0.012em;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44), inset 0 1px 0 #ffffff !important;
 }
 
 .raised.button-submit:hover,
@@ -1058,7 +1377,7 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
     color: var(--atv-ink-dark) !important;
 }
 
-/* Apple-style pill toggle switches (keeps native MDL thumb alignment intact) */
+/* Pill toggle switches (keeps native MDL thumb alignment intact) */
 .mdl-switch__track {
     border-radius: var(--atv-radius-pill) !important;
     background: rgba(255, 255, 255, 0.22) !important;
@@ -1080,7 +1399,7 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
 
 /* Audio Now Playing Bar (floating Apple Music / TV capsule) */
 .nowPlayingBar {
-    background: var(--atv-glass-bg-strong) !important;
+    background: var(--atv-glass-fill-strong) !important;
     border: 1px solid var(--atv-glass-border) !important;
     border-radius: var(--atv-radius-pill) !important;
     box-shadow: var(--atv-glass-rim), var(--atv-shadow-glass) !important;
@@ -1097,13 +1416,13 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
    ========================================================= */
 
 #searchTextInput {
-    background: var(--atv-glass-bg) !important;
+    background: var(--atv-glass-fill) !important;
     border: 1px solid var(--atv-glass-border) !important;
     border-radius: var(--atv-radius-pill) !important;
     box-shadow: var(--atv-glass-rim), var(--atv-shadow-pill) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
     backdrop-filter: var(--atv-blur-pill) !important;
-    padding: 14px 24px !important;
+    padding: 14px 26px !important;
     font-size: 20px !important;
     font-weight: 600 !important;
     letter-spacing: -0.02em !important;
@@ -1111,8 +1430,8 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
 }
 
 #searchTextInput:focus {
-    border-color: rgba(255, 255, 255, 0.45) !important;
-    box-shadow: var(--atv-glass-rim), 0 0 0 3px rgba(255, 255, 255, 0.12), var(--atv-shadow-pill) !important;
+    border-color: rgba(255, 255, 255, 0.52) !important;
+    box-shadow: var(--atv-glass-rim), 0 0 0 3px rgba(255, 255, 255, 0.14), var(--atv-shadow-pill) !important;
 }
 
 .searchSuggestionsList .emby-button {
@@ -1125,18 +1444,18 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
 }
 
 .searchSuggestionsList .emby-button:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
     color: #ffffff !important;
 }
 
 .manualLoginForm {
-    background: var(--atv-glass-bg-strong) !important;
+    background: var(--atv-glass-fill-strong) !important;
     border: 1px solid var(--atv-glass-border) !important;
     border-radius: 30px !important;
     box-shadow: var(--atv-glass-rim), var(--atv-shadow-glass) !important;
     -webkit-backdrop-filter: var(--atv-blur-pill) !important;
     backdrop-filter: var(--atv-blur-pill) !important;
-    padding: 32px 24px 20px !important;
+    padding: 34px 26px 22px !important;
 }
 
 #loginPage .raised.cancel.block.btnForgotPassword.emby-button {
@@ -1161,18 +1480,18 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
 .card:focus .cardBox:not(.visualCardBox) .cardScalable {
     border-radius: var(--atv-radius-card) !important;
     border: 0 !important;
-    outline: 3px solid rgba(255, 255, 255, 0.95) !important;
+    outline: 3px solid rgba(255, 255, 255, 0.96) !important;
     outline-offset: 2px;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72) !important;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.72) !important;
     transition: none !important;
 }
 
 .emby-button.show-focus:focus,
 .headerButton.show-focus:focus,
 .actionSheetMenuItem.show-focus:focus {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     color: var(--atv-ink-dark) !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48) !important;
 }
 
 .emby-tab-button.show-focus:focus.emby-tab-button-active {
@@ -1193,12 +1512,12 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
     margin: 0 1px !important;
 }
 
-/* Graceful fallback when backdrop-filter isn't supported */
+/* Fallback when backdrop-filter isn't supported */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     html[data-theme="dark"] .MuiDrawer-paper,
     html[data-theme="dark"] .MuiMenu-paper,
     html[data-theme="dark"] .MuiDialog-paper,
-    html[data-theme="dark"] header.MuiAppBar-root .MuiStack-root:first-of-type,
+    header.MuiAppBar-root .MuiStack-root:first-of-type,
     .emby-tabs-slider,
     .mainDrawer,
     .dialog,
@@ -1206,7 +1525,7 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
     .manualLoginForm,
     .nowPlayingBar,
     .upNextContainer {
-        background: rgba(20, 20, 26, 0.92) !important;
+        background: rgba(22, 22, 28, 0.94) !important;
     }
 }
 
@@ -1308,6 +1627,7 @@ html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiBu
 
 #itemDetailPage,
 #itemDetailPage .detailPageWrapper,
+#itemDetailPage .detailPageWrapperContainer,
 #itemDetailPage .detailPagePrimaryContainer,
 #itemDetailPage .detailPageSecondaryContainer,
 #itemDetailPage .detailPagePrimaryContent {
@@ -1340,7 +1660,7 @@ html[data-theme="dark"] body:has(#videoOsdPage:not(.hide)) header.MuiAppBar-root
 
 /* Keep scrubber & chapter preview refined without adding chrome/blur to controls */
 #videoOsdPage .mdl-slider-background-flex {
-    background: rgba(255, 255, 255, 0.26) !important;
+    background: rgba(255, 255, 255, 0.28) !important;
     border-radius: var(--atv-radius-pill) !important;
 }
 
@@ -1352,7 +1672,7 @@ html[data-theme="dark"] body:has(#videoOsdPage:not(.hide)) header.MuiAppBar-root
 #videoOsdPage .chapterThumb,
 #videoOsdPage .chapterThumbContainer {
     border-radius: 14px !important;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.70) !important;
 }
 
